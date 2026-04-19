@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kupon Cinta • Ami ✨ Upiw</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a1928 0%, #0b2b3b 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Quicksand', sans-serif;
+            padding: 2rem 1rem;
+            color: #eef5ff;
+        }
+
+        /* wadah utama */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header romantis */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #b3e4ff, #4a90e2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #9bc4e0;
+            margin-top: 0.5rem;
+        }
+
+        .badge-couple {
+            display: inline-flex;
+            gap: 1rem;
+            background: rgba(30, 60, 90, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            margin-top: 1rem;
+            font-weight: 600;
+            border: 1px solid #2c5f8a;
+        }
+
+        /* grid kupon */
+        .kupon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2.5rem 0;
+        }
+
+        /* kartu kupon */
+        .card {
+            background: #0f2a3b;
+            border-radius: 2rem;
+            padding: 1.6rem 1rem 1.8rem 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            box-shadow: 0 15px 25px -12px rgba(0, 0, 0, 0.4);
+            border: 1px solid #1f4b64;
+            text-align: center;
+            backdrop-filter: blur(2px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #3a86c8;
+            box-shadow: 0 20px 30px -12px #001e3c;
+        }
+
+        .emoji-besar {
+            font-size: 3.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .judul-kupon {
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #cae9ff, #7bb3e0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.5rem 0;
+        }
+
+        .deskripsi {
+            font-size: 0.9rem;
+            color: #b8d4f0;
+            margin: 0.6rem 0;
+        }
+
+        .btn-tebus {
+            background: #1c4e70;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.7rem 1.4rem;
+            border-radius: 40px;
+            margin-top: 1rem;
+            width: 80%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            font-family: inherit;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .btn-tebus:hover {
+            background: #2d6a93;
+            transform: scale(0.97);
+            cursor: pointer;
+        }
+
+        .btn-tebus.ditebus {
+            background: #2c5a3b;
+            cursor: default;
+            opacity: 0.7;
+            transform: none;
+        }
+
+        /* riwayat + kenangan */
+        .riwayat-section {
+            background: #0a1f2c;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-top: 2rem;
+            border: 1px solid #265c7a;
+        }
+
+        .riwayat-section h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.7rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .riwayat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .riwayat-item {
+            background: #0d2635;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-left: 5px solid #4895ef;
+        }
+
+        .riwayat-item span:first-child {
+            font-weight: 600;
+        }
+
+        .gambar-kenangan {
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            background: #0d2635;
+            padding: 1rem;
+            border-radius: 1.5rem;
+        }
+
+        .preview-img {
+            max-width: 80px;
+            border-radius: 20px;
+            border: 2px solid #4895ef;
+        }
+
+        .btn-reset {
+            background: none;
+            border: 1px solid #c05a5a;
+            color: #ffb4a2;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-reset:hover {
+            background: #5e2a2a30;
+            border-color: #ff8a7a;
+        }
+
+        /* popup custom */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .popup-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .popup-card {
+            background: #0f2a3b;
+            max-width: 340px;
+            width: 85%;
+            padding: 2rem 1.5rem;
+            border-radius: 2rem;
+            text-align: center;
+            border: 1px solid #4a80aa;
+            box-shadow: 0 20px 35px black;
+        }
+
+        .popup-card button {
+            margin-top: 1rem;
+            background: #2c6e9e;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 3rem;
+            color: white;
+            font-weight: bold;
+            margin: 0.5rem;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: #6f9fbf;
+        }
+
+        @media (max-width: 550px) {
+            .hero h1 { font-size: 1.9rem; }
+            .judul-kupon { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1>💙 Kupon Seru • Ami ✨ Upiw 💙</h1>
+        <p>Setiap kupon adalah janji manis. Tebus, lakukan, & kenangan abadi.</p>
+        <div class="badge-couple">
+            <span>💘 Ami</span> <span>🐻‍❄️ Upiw</span> <span>✨ biru</span>
+        </div>
+    </div>
+
+    <div class="kupon-grid" id="kuponGrid"></div>
+
+    <!-- Bagian riwayat + kenangan upload gambar -->
+    <div class="riwayat-section">
+        <h2>📜 Kenangan kita 💌</h2>
+        <div class="riwayat-list" id="riwayatList">
+            <p style="color:#9bbcd4;">~ belum ada kupon yang ditebus, yuk tebus yang pertama ~</p>
+        </div>
+
+        <div class="gambar-kenangan">
+            <span>📸 Upload bukti seru bareng :</span>
+            <input type="file" id="uploadGambar" accept="image/*" style="background:#1a4057; color:white; padding:6px; border-radius:30px; border:none;">
+            <div id="previewUpload"></div>
+        </div>
+        <button class="btn-reset" id="resetAllBtn">⟳ Reset Semua Kupon (Ami & Upiw)</button>
+    </div>
+    <footer>💙 setiap tebus bikin senyum • kupon cinta digital</footer>
+</div>
+
+<!-- popup konfirmasi romantis -->
+<div id="popupKonfirmasi" class="popup-overlay">
+    <div class="popup-card">
+        <div style="font-size: 2.5rem;">💌</div>
+        <p id="popupMessage" style="margin: 1rem 0; font-weight: 500;">Tebus kupon ini?</p>
+        <button id="confirmYes">Ya, Janji!</button>
+        <button id="confirmNo">Nanti dulu</button>
+    </div>
+</div>
+
+<script>
+    // Data kupon asli dari gambar
+    const kuponData = [
+        { id: 0, nama: "DIMASAKAN", emoji: "🍳", deskripsi: "Ami masakin makanan favorit Upiw 🤤", status: false, tgl: null },
+        { id: 1, nama: "NGAJAK MAIN SEHARIAN", emoji: "🎮", deskripsi: "Quality time seharian tanpa gangguan", status: false, tgl: null },
+        { id: 2, nama: "NGAJAK MAIN SEHARIAN", emoji: "🎲", deskripsi: "Satu hari penuh petualangan berdua", status: false, tgl: null },
+        { id: 3, nama: "POTO BARENG", emoji: "📸", deskripsi: "Sesi foto lucu & aesthetic berdua", status: false, tgl: null },
+        { id: 4, nama: "MIE AYAM TERAKTIR", emoji: "🍜", deskripsi: "Traktir mi ayam favorit terenak", status: false, tgl: null }
+    ];
+
+    let riwayatPenebusan = []; // simpan { id, nama, waktu, buktiUrl? }
+
+    // load dari localStorage
+    function loadData() {
+        const savedKupon = localStorage.getItem("kuponAmiUpiw");
+        const savedRiwayat = localStorage.getItem("riwayatAmiUpiw");
+        if (savedKupon) {
+            const parsed = JSON.parse(savedKupon);
+            for (let i=0; i<kuponData.length; i++) {
+                if (parsed[i]) kuponData[i].status = parsed[i].status;
+                if (parsed[i] && parsed[i].tgl) kuponData[i].tgl = parsed[i].tgl;
+            }
+        }
+        if (savedRiwayat) {
+            riwayatPenebusan = JSON.parse(savedRiwayat);
+        }
+        // jika ada gambar tersimpan di localStorage untuk preview terakhir (opsional)
+        const savedImg = localStorage.getItem("lastUploadImg");
+        if (savedImg) {
+            const previewDiv = document.getElementById("previewUpload");
+            previewDiv.innerHTML = `<img src="${savedImg}" class="preview-img" alt="kenangan"><span style="font-size:12px;">📸 kenangan terakhir</span>`;
+        }
+    }
+
+    function saveData() {
+        const toSaveKupon = kuponData.map(({status, tgl}) => ({status, tgl}));
+        localStorage.setItem("kuponAmiUpiw", JSON.stringify(toSaveKupon));
+        localStorage.setItem("riwayatAmiUpiw", JSON.stringify(riwayatPenebusan));
+    }
+
+    function renderKupon() {
+        const grid = document.getElementById("kuponGrid");
+        grid.innerHTML = "";
+        kuponData.forEach((kupon, idx) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            const isTebus = kupon.status;
+            card.innerHTML = `
+                <div class="emoji-besar">${kupon.emoji}</div>
+                <div class="judul-kupon">${kupon.nama}</div>
+                <div class="deskripsi">${kupon.deskripsi}</div>
+                <button class="btn-tebus ${isTebus ? 'ditebus' : ''}" data-id="${idx}" ${isTebus ? 'disabled' : ''}>
+                    ${isTebus ? '✅ Sudah Ditebus' : '💙 Tebus Kupon'}
+                </button>
+                ${isTebus && kupon.tgl ? `<div style="font-size:11px; margin-top:8px;">🎉 ditebus: ${kupon.tgl}</div>` : ''}
+            `;
+            grid.appendChild(card);
+        });
+
+        // event listener tombol tebus
+        document.querySelectorAll(".btn-tebus:not([disabled])").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.getAttribute("data-id"));
+                const kupon = kuponData[id];
+                if (kupon.status) return;
+                // tampilkan popup romantis
+                const popup = document.getElementById("popupKonfirmasi");
+                const msg = document.getElementById("popupMessage");
+                msg.innerHTML = `💖 ${kupon.nama} untuk Upiw & Ami? <br> <span style="font-size:14px;">${kupon.deskripsi}</span>`;
+                popup.classList.add("active");
+                
+                // simpan sementara id yang akan ditebus
+                window.pendingTebusId = id;
+            });
+        });
+    }
+
+    function renderRiwayat() {
+        const container = document.getElementById("riwayatList");
+        if (!riwayatPenebusan.length) {
+            container.innerHTML = `<p style="color:#9bbcd4;">~ belum ada kupon yang ditebus, yuk tebus yang pertama ~</p>`;
+            return;
+        }
+        container.innerHTML = "";
+        riwayatPenebusan.slice().reverse().forEach(item => {
+            const div = document.createElement("div");
+            div.className = "riwayat-item";
+            div.innerHTML = `
+                <span>🎟️ ${item.nama}</span>
+                <span style="font-size:13px;">📅 ${item.waktu}</span>
+                ${item.buktiUrl ? `<span>📷 ada foto 📷</span>` : ''}
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    // tebus kupon dengan ID
+    function tebusKupon(id) {
+        if (kuponData[id].status) return;
+        const now = new Date();
+        const waktuStr = `${now.toLocaleDateString('id-ID')} • ${now.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})}`;
+        kuponData[id].status = true;
+        kuponData[id].tgl = waktuStr;
+        
+        // tambah riwayat
+        riwayatPenebusan.push({
+            id: id,
+            nama: kuponData[id].nama,
+            waktu: waktuStr,
+            buktiUrl: null
+        });
+        saveData();
+        renderKupon();
+        renderRiwayat();
+        
+        // efek confetti simpel
+        confettiEffect();
+    }
+
+    function confettiEffect() {
+        // Confetti sederhana
+        for(let i=0;i<60;i++) {
+            const conf = document.createElement("div");
+            conf.style.position = "fixed";
+            conf.style.width = "8px";
+            conf.style.height = "8px";
+            conf.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            conf.style.left = Math.random() * window.innerWidth + "px";
+            conf.style.top = "-10px";
+            conf.style.borderRadius = "50%";
+            conf.style.pointerEvents = "none";
+            conf.style.zIndex = "9999";
+            document.body.appendChild(conf);
+            let pos = -10;
+            const interval = setInterval(() => {
+                pos += 5;
+                conf.style.top = pos + "px";
+                if (pos > window.innerHeight) {
+                    clearInterval(interval);
+                    conf.remove();
+                }
+            }, 20);
+            setTimeout(() => {
+                clearInterval(interval);
+                if(conf) conf.remove();
+            }, 2000);
+        }
+    }
+
+    // upload gambar kenangan
+    const uploadInput = document.getElementById("uploadGambar");
+    uploadInput.addEventListener("change", function(e) {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith("image/")) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const imgData = event.target.result;
+                const previewDiv = document.getElementById("previewUpload");
+                previewDiv.innerHTML = `<img src="${imgData}" class="preview-img" alt="kenangan"> <span style="font-size:12px;">✨ kenangan Ami & Upiw ✨</span>`;
+                localStorage.setItem("lastUploadImg", imgData);
+                // optional: bisa ditambahkan ke riwayat dengan flag bukti, tapi kita simpan terpisah
+                alert("💙 Foto kenangan tersimpan! Kupon makin bermakna. Kirim ke Upiw juga yaa");
+            };
+            reader.readAsDataURL(file);
+        } else {
+            alert("Upload gambar dulu yg lucu 😊");
+        }
+    });
+
+    // reset semua kupon
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+        if (confirm("Ami & Upiw, yakin reset semua kupon? Semua riwayat penebusan akan hilang.")) {
+            for(let i=0; i<kuponData.length; i++) {
+                kuponData[i].status = false;
+                kuponData[i].tgl = null;
+            }
+            riwayatPenebusan = [];
+            saveData();
+            renderKupon();
+            renderRiwayat();
+            // tidak menghapus foto kenangan biar tetap ada
+            alert("Kupon segar kembali! Saatnya buat kenangan baru 💙");
+        }
+    });
+
+    // popup handler
+    const popup = document.getElementById("popupKonfirmasi");
+    const confirmYes = document.getElementById("confirmYes");
+    const confirmNo = document.getElementById("confirmNo");
+
+    confirmYes.addEventListener("click", () => {
+        if (window.pendingTebusId !== undefined) {
+            tebusKupon(window.pendingTebusId);
+            window.pendingTebusId = null;
+        }
+        popup.classList.remove("active");
+    });
+    confirmNo.addEventListener("click", () => {
+        popup.classList.remove("active");
+        window.pendingTebusId = null;
+    });
+    // tutup popup klik luar
+    popup.addEventListener("click", (e) => {
+        if(e.target === popup) popup.classList.remove("active");
+    });
+
+    // inisialisasi
+    loadData();
+    renderKupon();
+    renderRiwayat();
+
+    // tampilkan nama pasangan
+    console.log("💙 Kupon cinta untuk Ami & Upiw - warna nevi biru");
+</script>
+</body>
+</html>
